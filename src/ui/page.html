@@ -1,0 +1,85 @@
+<div id="app">
+  <header class="top">
+    <div class="brand"><span class="mark" aria-label="G2R2"><b>G2R2</b></span><div><h1>Roadside Rescue</h1><p>Two worlds of digital transformation</p></div></div>
+    <nav class="worlds" aria-label="Choose a world">
+      <button id="tab0" aria-pressed="true"><b>World 1</b><span>Without digital transformation</span></button>
+      <button id="tab1" aria-pressed="false"><b>World 2</b><span>With digital transformation</span></button>
+    </nav>
+  </header>
+
+  <main id="stage" aria-label="Animated 3D miniature of a roadside breakdown">
+    <svg id="leads" aria-hidden="true"></svg>
+    <div id="tags"></div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Camera view">
+        <button data-view="auto" aria-pressed="true">Auto</button><button data-view="wide" aria-pressed="false">Whole scene</button><button data-view="car" aria-pressed="false">Car</button><button data-view="centre" aria-pressed="false">Centre</button>
+      </div>
+      <div class="seg zoom"><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button></div>
+      <div class="seg"><button id="sensorBtn">Inspect sensors</button></div>
+    </div>
+    <div id="inspect" class="card" hidden></div>
+    <section id="readBox" class="card" hidden><h3>Live readings</h3><div id="readings"></div><p class="fine">Illustrative simulation data, not real diagnostic measurements.</p></section>
+
+    <div id="intro" class="card">
+      <span class="by">G2R2 presents</span>
+      <h2>Same car. Same breakdown.<br>Two ways of handling it.</h2>
+      <p>Watch the traditional journey first, then replay it with a connected car.</p>
+      <button id="start" class="btn primary"><i class="ico play"></i>Start World 1</button>
+    </div>
+
+    <div id="end" class="scrim" hidden>
+      <div id="end1" class="card endcard">
+        <h2>The car was fixed.</h2>
+        <p>It took phone calls, travel, inspection and separate arrangements. The right part took weeks to arrive, a cheaper substitute was fitted, and no one could see the whole journey.</p>
+        <p class="by sm">G2R2 · Roadside Rescue</p>
+        <div class="row"><button id="enter2" class="btn primary">Enter World 2<i class="ico arrow"></i></button><button id="again1" class="btn">Replay World 1</button></div>
+      </div>
+      <div id="end2" class="card endcard wide">
+        <h2>Same breakdown, connected journey</h2>
+        <div class="tablewrap"><table>
+          <thead><tr><th></th><th>World 1</th><th>World 2</th></tr></thead>
+          <tbody>
+            <tr><th>Centre learns the fault</th><td>After physical inspection</td><td>Early warning before the failure, confirmed at the bay</td></tr>
+            <tr><th>Parts</th><td>Ordered after the fault; weeks or months, possibly a substitute</td><td>Genuine part reserved before the failure</td></tr>
+            <tr><th>Arranging help</th><td>Separate calls, one by one</td><td>Coordinated through one platform</td></tr>
+            <tr><th>Driver’s visibility</th><td>Limited</td><td>Updates on the phone</td></tr>
+            <tr><th>Service records</th><td>Calls, notes and receipts</td><td>Linked, tamper-evident entries</td></tr>
+          </tbody>
+        </table></div>
+        <p class="by sm">G2R2 · Roadside Rescue</p>
+        <div class="row"><button id="again2" class="btn primary">Replay World 2</button><button id="back1" class="btn">Compare with World 1</button></div>
+      </div>
+    </div>
+
+    <div id="wipe" aria-live="polite"><div><span id="wipeNum"></span><h2 id="wipeTitle"></h2><p id="wipeSub"></p></div></div>
+    <div id="loader"><div class="spin"></div><p>Building the miniature world…</p></div>
+  </main>
+
+  <aside class="panel" aria-label="Explanation">
+    <p id="count" class="count"></p>
+    <h2 id="title"></h2>
+    <section id="stepsBox" class="box" hidden><h3>The journey of one reading</h3><ol id="steps"></ol></section>
+    <dl>
+      <dt>What is happening</dt><dd id="what"></dd>
+      <dt>Technology involved</dt><dd id="tech"></dd>
+      <dt>Why it matters</dt><dd id="why"></dd>
+    </dl>
+    <p id="ledgerNote" class="box note" hidden>The record is shared only with authorised parties. Live sensor readings are not stored on it.</p>
+    <section class="box"><h3>What the service centre knows</h3><ul id="knows"></ul><div id="calls"></div></section>
+    <p class="credit"><span class="mark sm"><b>G2R2</b></span> Roadside Rescue is a G2R2 teaching demo. All data shown is simulated.</p>
+  </aside>
+
+  <footer class="controls">
+    <div class="buttons">
+      <button id="restart" class="btn" aria-label="Restart"><i class="ico restart"></i><span>Restart</span></button>
+      <button id="prev" class="btn"><i class="ico back"></i><span>Previous</span></button>
+      <button id="play" class="btn primary"></button>
+      <button id="next" class="btn"><span>Next</span><i class="ico arrow"></i></button>
+    </div>
+    <div id="track" role="group" aria-label="Stage progress"></div>
+    <div class="opts">
+      <label><input type="checkbox" id="auto" checked> Auto-advance</label>
+      <label>Speed <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+    </div>
+  </footer>
+</div>
